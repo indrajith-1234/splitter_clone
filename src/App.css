@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;700&family=Montserrat:wght@500;700;800&display=swap');
+
+:root {
+  --bg: #f2f1ef;
+  --ink: #253142;
+  --muted: #95a1ac;
+  --line: #cfd2d4;
+  --panel: #f8f8f7;
+  --blue: #66baf3;
+  --blue-deep: #3b95d8;
+  --error: #ca3b2d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 36px 44px;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.85), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.4), transparent 35%),
+    var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.brand {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.3rem;
+  margin-bottom: 26px;
+}
+
+.layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(460px, 560px);
+  gap: 56px;
+}
+
+.steps-panel {
+  padding: 44px 24px 0 30px;
+}
+
+.steps-panel h1 {
+  margin: 0;
+  max-width: 430px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.7rem, 4.5vw, 5rem);
+  letter-spacing: 0.045em;
+  line-height: 0.93;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--blue-deep);
+  letter-spacing: 0.17rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.divider {
+  width: 90px;
+  height: 1px;
+  background: #bfc5c9;
+  margin: 34px 0 26px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: #afb4b7;
+  letter-spacing: 0.08rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.steps-list li {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: start;
+  gap: 10px;
+}
+
+.badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid #d4d8dc;
+  display: grid;
+  place-items: center;
+  color: #59ace9;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  background: #fcfcfc;
+}
+
+.steps-list h2 {
+  margin: 2px 0 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06rem;
+}
+
+.steps-list p {
+  margin: 0;
+  color: #657180;
+  font-size: 0.96rem;
+  letter-spacing: 0.03rem;
+}
+
+.calculator-card {
+  border: 2px solid #6e757b;
+  border-radius: 10px;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 248, 247, 0.86) 100%);
+  box-shadow: 0 14px 34px rgba(31, 43, 52, 0.12);
+}
+
+.card-header {
+  border-bottom: 1px solid #d6d8da;
+  margin-bottom: 14px;
+}
+
+.card-header p {
+  margin: 0 0 8px;
+  color: #afb4b7;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.06rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.96rem;
+  letter-spacing: 0.04rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 2px solid #3f474d;
+  border-radius: 4px;
+  padding: 12px 10px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--panel);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue-deep);
+}
+
+.config-header {
+  margin-top: 16px;
+}
+
+.config-row {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.inline-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.inline-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.rounding-select .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip: rect(0, 0, 0, 0);
+  overflow: hidden;
+}
+
+.primary-btn,
+.ghost-btn,
+.copy-btn {
+  width: 100%;
+  border: 2px solid #394249;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.primary-btn {
+  margin-top: 2px;
+  background: linear-gradient(90deg, #61b7f0, #71c0f5);
+  color: #173247;
+  padding: 14px;
+  box-shadow: 4px 5px 0 #2d3945;
+}
+
+.primary-btn:hover,
+.copy-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ghost-btn {
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #6d7781;
+  padding: 6px;
+}
+
+.results {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.totals p,
+.split-pill p {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04rem;
+  color: #7c8792;
+  font-weight: 700;
+}
+
+.totals h3 {
+  margin: 4px 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+  letter-spacing: 0.03rem;
+}
+
+.split-pill h3 {
+  margin: 4px 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  color: var(--blue-deep);
+  text-shadow: 1px 1px 0 #253142;
+}
+
+.details-box {
+  margin-top: 14px;
+  padding: 14px;
+  border: 2px solid #535b62;
+  border-radius: 4px;
+  background: #f4f4f3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+
+.details-box p {
+  margin: 0;
+  color: #54616c;
+  font-size: 0.92rem;
+}
+
+.copy-btn {
+  margin-top: 14px;
+  background: #fff;
+  color: #2a333b;
+  padding: 10px;
+}
+
+.copy-success {
+  margin: 8px 0 0;
+  color: #2f8b4d;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.summary-output {
+  margin-top: 10px;
+  min-height: 170px;
+  resize: vertical;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.8rem;
+  margin-top: 1px;
+}
+
+.error.block {
+  margin: 0 0 8px;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    padding: 20px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .steps-panel {
+    padding: 0;
+  }
+
+  .steps-list {
+    gap: 14px;
+  }
+
+  .steps-list h2 {
+    font-size: 1.22rem;
+  }
+}
+
+@media (max-width: 660px) {
+  .calculator-card {
+    padding: 18px;
+  }
+
+  .grid-two,
+  .details-box,
+  .config-row,
+  .totals {
+    grid-template-columns: 1fr;
+  }
+}
